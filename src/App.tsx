@@ -119,7 +119,11 @@ function App() {
   useEffect(() => {
     if (!showCamera) return;
 
-    const html5QrCode = new Html5Qrcode("reader");
+    const html5QrCode = new Html5Qrcode("reader", {
+      experimentalFeatures: {
+        useBarCodeDetectorIfSupported: true,
+      },
+    });
     qrRef.current = html5QrCode;
 
     Html5Qrcode.getCameras()
@@ -137,10 +141,6 @@ function App() {
             fps: 15,           // 提高帧率，增加识别频次
             qrbox: { width: 280, height: 280 }, // 稍大的扫描区，兼顾远近
             aspectRatio: 1,
-            experimentalFeatures: {
-              useBarCodeDetectorIfSupported: true, // 启用原生 BarcodeDetector，速度更快
-            },
-            rememberLastUsedCamera: true,
           },
           async (decodedText) => {
             if (isScanningRef.current) return;
