@@ -119,11 +119,7 @@ function App() {
   useEffect(() => {
     if (!showCamera) return;
 
-    const html5QrCode = new Html5Qrcode("reader", {
-      experimentalFeatures: {
-        useBarCodeDetectorIfSupported: true,
-      },
-    });
+    const html5QrCode = new Html5Qrcode("reader");
     qrRef.current = html5QrCode;
 
     Html5Qrcode.getCameras()
