@@ -50,7 +50,17 @@ async fn scan_screen() -> Result<String, String> {
 
     let capture = screen.capture().map_err(|e| e.to_string())?;
 
-    let luma_img = image::DynamicImage::ImageRgba8(capture).to_luma8();
+    // screenshots 0.8 使用的 image 类型可能与 rqrr 使用的 image 0.25 不同。
+    // 通过原始 RGBA 字节重新构造 image 0.25 的图像，避免跨版本类型冲突。
+    let (width, height) = (capture.width(), capture.height());
+    let rgba_img = image::ImageBuffer::<image::Rgba<u8>, Vec<u8>>::from_raw(
+        width,
+        height,
+        capture.into_raw(),
+    )
+    .ok_or_else(|| "屏幕截图图像数据无效".to_string())?;
+
+    let luma_img = image::DynamicImage::ImageRgba8(rgba_img).to_luma8();
     let mut prepared_img = PreparedImage::prepare(luma_img);
     let grids = prepared_img.detect_grids();
 

@@ -17,5 +17,5 @@ tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 screenshots = "0.8"
 rqrr = "0.8"
-image = "0.24"
+image = "0.25"
 url = "2"
